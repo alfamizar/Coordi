@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.Features.InputLocation"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Features.InputLocation.InputLocationView"
+             x:DataType="vm:InputLocationViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
+            <!-- Header -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Add Location"
+                                   FontSize="20"
+                                   FontWeight="Bold" />
+                        <TextBlock Text="Enter coordinates or search from city database"
+                                   FontSize="12"
+                                   Opacity="0.75" />
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Content="🔍 Search City"
+                            Command="{Binding SearchCityCommand}"
+                            Padding="12,6" />
+                </Grid>
+            </Border>
+
+            <!-- Form -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Location Name" FontSize="12" Opacity="0.8" />
+                        <TextBox Text="{Binding LocationName}" PlaceholderText="e.g. Home, Observatory, Mount Wilson" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="{helpers:Localize LatitudeLabel}" FontSize="12" Opacity="0.8" />
+                            <TextBox Text="{Binding Latitude}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="{helpers:Localize LongitudeLabel}" FontSize="12" Opacity="0.8" />
+                            <TextBox Text="{Binding Longitude}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,12,*" Margin="0,8,0,0">
+                        <Button Grid.Column="0"
+                                Content="Cancel"
+                                Command="{Binding CancelCommand}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Padding="12" />
+
+                        <Button Grid.Column="2"
+                                Content="Save"
+                                Command="{Binding SaveLocationCommand}"
+                                Background="{DynamicResource ThemePrimaryBrush}"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Padding="12" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

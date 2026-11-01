@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.Features.MoonEclipses"
+             xmlns:models="using:Compute.Core.Domain.Entities.Models.Eclipses"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Features.MoonEclipses.MoonEclipsesView"
+             x:DataType="vm:MoonEclipsesViewModel">
+    <Grid RowDefinitions="Auto,*" Margin="16">
+        <Border Grid.Row="0"
+                Background="{DynamicResource ThemeSurfaceBrush}"
+                CornerRadius="12"
+                Padding="16,12"
+                Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{helpers:Localize MoonEclipsesLabel}"
+                               FontSize="20"
+                               FontWeight="Bold" />
+                    <TextBlock Text="Lunar eclipses of the century"
+                               FontSize="12"
+                               Opacity="0.75" />
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Filter"
+                        Command="{Binding ToggleFilterCommand}"
+                        Padding="12,6" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Eclipses}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:LunarEclipseInfo">
+                        <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                                CornerRadius="12"
+                                Padding="14,10"
+                                Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="{Binding Date, StringFormat='{}{0:d MMMM yyyy}'}"
+                                               FontWeight="SemiBold"
+                                               FontSize="15" />
+                                    <TextBlock Text="{Binding Type}"
+                                               FontSize="13"
+                                               Opacity="0.8" />
+                                    <TextBlock FontSize="12" Opacity="0.6">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}Magnitude: {0:F3}">
+                                                <Binding Path="UmbralMagnitude" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <Border Grid.Column="1"
+                                        Background="{DynamicResource ThemePrimaryBrush}"
+                                        CornerRadius="6"
+                                        Padding="8,4"
+                                        VerticalAlignment="Center"
+                                        IsVisible="{Binding IsVisible}">
+                                    <TextBlock Text="Visible"
+                                               Foreground="White"
+                                               FontSize="11"
+                                               FontWeight="Bold" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

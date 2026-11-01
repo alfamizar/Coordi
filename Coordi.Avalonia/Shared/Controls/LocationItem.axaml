@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Shared.Controls.LocationItem">
+    <Border Background="{DynamicResource ThemeSurfaceBrush}"
+            CornerRadius="12"
+            Padding="14,12"
+            Margin="0,4">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock x:Name="NameTextBlock"
+                               FontWeight="SemiBold"
+                               FontSize="15" />
+                    <Border x:Name="DefaultBadge"
+                            Background="{DynamicResource ThemePrimaryBrush}"
+                            CornerRadius="6"
+                            Padding="6,2"
+                            IsVisible="False">
+                        <TextBlock Text="{helpers:Localize DefaultLabel}"
+                                   Foreground="White"
+                                   FontSize="10"
+                                   FontWeight="Bold" />
+                    </Border>
+                </StackPanel>
+
+                <TextBlock x:Name="CoordinatesTextBlock"
+                           FontSize="12"
+                           Opacity="0.75" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        VerticalAlignment="Center">
+                <Button x:Name="DeleteButton"
+                        Content="🗑"
+                        Background="Transparent"
+                        Padding="6" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

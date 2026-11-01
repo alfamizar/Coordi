@@ -1,0 +1,159 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.Features.Today"
+             xmlns:controls="using:Coordi.Shared.Controls"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             xmlns:conv="using:Coordi.Shared.Converters"
+             x:Class="Coordi.Features.Today.TodayView"
+             x:DataType="vm:TodayViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
+            <!-- Header with location and date -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="{Binding LocationName}"
+                                   FontSize="20"
+                                   FontWeight="Bold" />
+                        <TextBlock Text="{Binding SelectedDate, Converter={x:Static conv:DateOnlyToShortDateConverter.Instance}}"
+                                   FontSize="13"
+                                   Opacity="0.75" />
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Content="📍"
+                            Command="{Binding SetLocationCommand}"
+                            Background="Transparent"
+                            FontSize="18"
+                            ToolTip.Tip="Change Location" />
+                </Grid>
+            </Border>
+
+            <!-- Sky Verdict Banner -->
+            <Border Background="{Binding Verdict, Converter={x:Static conv:SkyVerdictToBrushConverter.Instance}}"
+                    CornerRadius="12"
+                    Padding="16,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding Verdict, Converter={x:Static conv:SkyVerdictToTextConverter.Instance}}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="White" />
+
+                    <TextBlock Text="{Binding CloudSummary}"
+                               IsVisible="{Binding HasCloudSummary}"
+                               FontSize="13"
+                               Foreground="White"
+                               Opacity="0.9" />
+
+                    <TextBlock Text="{Binding DarkWindow}"
+                               IsVisible="{Binding HasDarkWindow}"
+                               FontSize="13"
+                               Foreground="White"
+                               Opacity="0.9" />
+                </StackPanel>
+            </Border>
+
+            <!-- Date Navigation Stepper -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="12,8">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                    <Button Grid.Column="0"
+                            Content="◀"
+                            Command="{Binding PreviousDayCommand}"
+                            Padding="12,6" />
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding SelectedDate, Converter={x:Static conv:DateOnlyToShortDateConverter.Instance}}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontWeight="SemiBold"
+                               FontSize="14" />
+
+                    <Button Grid.Column="2"
+                            Content="{helpers:Localize TodayLabel}"
+                            Command="{Binding GoToTodayCommand}"
+                            Margin="6,0"
+                            Padding="10,6" />
+
+                    <Button Grid.Column="3"
+                            Content="▶"
+                            Command="{Binding NextDayCommand}"
+                            Padding="12,6" />
+                </Grid>
+            </Border>
+
+            <!-- Sun Path Arc Card -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{helpers:Localize SunLabel}"
+                               FontSize="15"
+                               FontWeight="Bold" />
+
+                    <Border CornerRadius="8" ClipToBounds="True">
+                        <controls:SunPathView Snapshot="{Binding Snapshot}"
+                                              CurrentTime="{Binding CurrentTime}" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" Margin="0,4,0,0">
+                        <controls:KeyValueRow Grid.Column="0"
+                                              KeyText="{helpers:Localize SunriseLabel}"
+                                              ValueText="{Binding Snapshot.SunRise, Converter={x:Static conv:TimeFormatConverter.Instance}}" />
+                        <controls:KeyValueRow Grid.Column="1"
+                                              KeyText="{helpers:Localize SunsetLabel}"
+                                              ValueText="{Binding Snapshot.SunSet, Converter={x:Static conv:TimeFormatConverter.Instance}}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Moon Path Arc Card -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{helpers:Localize MoonLabel}"
+                               FontSize="15"
+                               FontWeight="Bold" />
+
+                    <Border CornerRadius="8" ClipToBounds="True">
+                        <controls:MoonPathView Snapshot="{Binding Snapshot}"
+                                               CurrentTime="{Binding CurrentTime}" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" Margin="0,4,0,0">
+                        <controls:KeyValueRow Grid.Column="0"
+                                              KeyText="{helpers:Localize MoonriseLabel}"
+                                              ValueText="{Binding Snapshot.MoonRise, Converter={x:Static conv:TimeFormatConverter.Instance}}" />
+                        <controls:KeyValueRow Grid.Column="1"
+                                              KeyText="{helpers:Localize MoonsetLabel}"
+                                              ValueText="{Binding Snapshot.MoonSet, Converter={x:Static conv:TimeFormatConverter.Instance}}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Coordinates and Details Card -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{helpers:Localize CoordinatesLabel}"
+                               FontWeight="Bold"
+                               FontSize="15" />
+
+                    <controls:KeyValueRow KeyText="UTM"
+                                          ValueText="{Binding UtmFormatted}" />
+                    <controls:KeyValueRow KeyText="MGRS"
+                                          ValueText="{Binding MgrsFormatted}" />
+                    <controls:KeyValueRow KeyText="{helpers:Localize SunSignLabel}"
+                                          ValueText="{Binding Snapshot.ZodiacSign, Converter={x:Static conv:ZodiacSignEnumToLocalizedStringConverter.Instance}}" />
+                    <controls:KeyValueRow KeyText="{helpers:Localize MoonSignLabel}"
+                                          ValueText="{Binding Snapshot.MoonSign, Converter={x:Static conv:ZodiacSignEnumToLocalizedStringConverter.Instance}}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

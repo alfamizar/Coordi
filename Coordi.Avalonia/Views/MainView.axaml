@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.ViewModels"
+             x:Class="Coordi.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <SplitView IsPaneOpen="{Binding IsPaneOpen}"
+               CompactPaneLength="56"
+               OpenPaneLength="220"
+               DisplayMode="CompactInline"
+               PaneBackground="{DynamicResource ThemeHeaderBackgroundBrush}">
+        <!-- Sidebar Navigation Pane -->
+        <SplitView.Pane>
+            <Grid RowDefinitions="Auto,*,Auto">
+                <!-- Header -->
+                <Border Grid.Row="0" Padding="14,16" Margin="0,0,0,8">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Button Grid.Column="0"
+                                Content="☰"
+                                Command="{Binding TogglePaneCommand}"
+                                Background="Transparent"
+                                Foreground="White"
+                                FontSize="18"
+                                Padding="8,4" />
+
+                        <StackPanel Grid.Column="1"
+                                    IsVisible="{Binding IsPaneOpen}"
+                                    VerticalAlignment="Center"
+                                    Margin="8,0,0,0">
+                            <TextBlock Text="{Binding AppTitle}"
+                                       FontWeight="Bold"
+                                       FontSize="16"
+                                       Foreground="White" />
+                            <TextBlock Text="{Binding AppVersion}"
+                                       FontSize="11"
+                                       Foreground="White"
+                                       Opacity="0.8" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Navigation List -->
+                <ListBox Grid.Row="1"
+                         ItemsSource="{Binding NavigationItems}"
+                         SelectedItem="{Binding SelectedItem}"
+                         Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NavigationItem">
+                            <Grid ColumnDefinitions="36,*" Margin="4,2">
+                                <TextBlock Grid.Column="0"
+                                           Text="{Binding Icon}"
+                                           FontSize="18"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding Title}"
+                                           VerticalAlignment="Center"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="White"
+                                           Margin="8,0,0,0" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Footer -->
+                <Border Grid.Row="2"
+                        Padding="16"
+                        IsVisible="{Binding IsPaneOpen}">
+                    <TextBlock Text="Avalonia Edition"
+                               FontSize="11"
+                               Foreground="White"
+                               Opacity="0.6"
+                               HorizontalAlignment="Center" />
+                </Border>
+            </Grid>
+        </SplitView.Pane>
+
+        <!-- Main Content Area -->
+        <ContentControl Content="{Binding CurrentView}"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+    </SplitView>
+</UserControl>

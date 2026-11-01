@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.Features.SpeedAndDistance"
+             xmlns:controls="using:Coordi.Shared.Controls"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Features.SpeedAndDistance.SpeedAndDistanceView"
+             x:DataType="vm:SpeedAndDistanceViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
+            <!-- Header -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{helpers:Localize SpeedAndDistanceLabel}"
+                               FontSize="20"
+                               FontWeight="Bold" />
+                    <TextBlock Text="GPS speedometer and trip log"
+                               FontSize="12"
+                               Opacity="0.75" />
+                </StackPanel>
+            </Border>
+
+            <!-- Speedometer Hero Card -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="16"
+                    Padding="24">
+                <StackPanel HorizontalAlignment="Center" Spacing="4">
+                    <TextBlock Text="{Binding CurrentSpeedText}"
+                               FontSize="56"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource ThemePrimaryBrush}" />
+
+                    <TextBlock Text="{Binding SpeedUnitText}"
+                               FontSize="16"
+                               Opacity="0.8"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Start / Stop Button -->
+            <Button Content="{Binding ToggleButtonText}"
+                    Command="{Binding ToggleRecordingCommand}"
+                    Background="{DynamicResource ThemePrimaryBrush}"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    FontSize="16"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="14"
+                    CornerRadius="10" />
+
+            <!-- Metrics Card -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="6">
+                    <controls:KeyValueRow KeyText="Distance"
+                                          ValueText="{Binding DistanceText}" />
+                    <controls:KeyValueRow KeyText="Trip Time"
+                                          ValueText="{Binding ElapsedTimeText}" />
+                    <controls:KeyValueRow KeyText="Max Speed"
+                                          ValueText="{Binding MaxSpeedText}" />
+                    <controls:KeyValueRow KeyText="Avg Speed"
+                                          ValueText="{Binding AvgSpeedText}" />
+                    <controls:KeyValueRow KeyText="Altitude"
+                                          ValueText="{Binding ElevationText}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

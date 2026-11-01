@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Shared.Controls.PointEntry">
+    <Border Background="{DynamicResource ThemeSurfaceBrush}"
+            CornerRadius="12"
+            Padding="12"
+            Margin="0,4">
+        <StackPanel Spacing="8">
+            <TextBlock x:Name="HeaderTextBlock"
+                       FontWeight="SemiBold"
+                       FontSize="14" />
+
+            <Grid ColumnDefinitions="*,12,*">
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="{helpers:Localize LatitudeLabel}" FontSize="12" Opacity="0.8" />
+                    <TextBox x:Name="LatitudeTextBox" PlaceholderText="0.00000" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Spacing="4">
+                    <TextBlock Text="{helpers:Localize LongitudeLabel}" FontSize="12" Opacity="0.8" />
+                    <TextBox x:Name="LongitudeTextBox" PlaceholderText="0.00000" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.Features.SkyChart"
+             xmlns:controls="using:Coordi.Shared.Controls"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Features.SkyChart.SkyChartView"
+             x:DataType="vm:SkyChartViewModel">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource ThemeSurfaceBrush}"
+                CornerRadius="12"
+                Padding="16,12"
+                Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{helpers:Localize SkyChartLabel}"
+                               FontSize="20"
+                               FontWeight="Bold" />
+                    <TextBlock Text="Overhead planisphere and constellations"
+                               FontSize="12"
+                               Opacity="0.75" />
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Lines"
+                        Command="{Binding ToggleStickFiguresCommand}"
+                        Padding="10,6" />
+            </Grid>
+        </Border>
+
+        <!-- Sky Chart Disc Canvas -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource ThemeSurfaceBrush}"
+                CornerRadius="16"
+                Padding="12"
+                ClipToBounds="True">
+            <controls:SkyChartView Latitude="{Binding Latitude}"
+                                   Longitude="{Binding Longitude}"
+                                   JdUtc="{Binding JdUtc}"
+                                   ShowStickFigures="{Binding ShowStickFigures}"
+                                   ShowBorders="{Binding ShowBorders}"
+                                   HorizontalAlignment="Stretch"
+                                   VerticalAlignment="Stretch" />
+        </Border>
+
+        <!-- Time scrubber toolbar -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource ThemeSurfaceBrush}"
+                CornerRadius="12"
+                Padding="12,8"
+                Margin="0,12,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                <Button Grid.Column="0"
+                        Content="◀ -1h"
+                        Command="{Binding PreviousHourCommand}"
+                        Padding="10,6" />
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding DisplayTime, StringFormat='{}{0:HH:mm UTC, d MMM}'}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           FontSize="14" />
+
+                <Button Grid.Column="2"
+                        Content="Now"
+                        Command="{Binding NowCommand}"
+                        Margin="6,0"
+                        Padding="10,6" />
+
+                <Button Grid.Column="3"
+                        Content="+1h ▶"
+                        Command="{Binding NextHourCommand}"
+                        Padding="10,6" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

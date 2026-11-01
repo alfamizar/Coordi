@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.Features.Optics"
+             xmlns:controls="using:Coordi.Shared.Controls"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Features.Optics.OpticsView"
+             x:DataType="vm:OpticsViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
+            <!-- Header -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{helpers:Localize OpticsLabel}"
+                               FontSize="20"
+                               FontWeight="Bold" />
+                    <TextBlock Text="Depth of field, field of view and star trails"
+                               FontSize="12"
+                               Opacity="0.75" />
+                </StackPanel>
+            </Border>
+
+            <!-- Inputs Card -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="LENS &amp; FOCUS"
+                               FontWeight="Bold"
+                               FontSize="12"
+                               Opacity="0.8" />
+
+                    <Grid ColumnDefinitions="*,12,*,12,*">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Focal (mm)" FontSize="12" Opacity="0.8" />
+                            <TextBox Text="{Binding FocalLengthMm}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Aperture f/" FontSize="12" Opacity="0.8" />
+                            <TextBox Text="{Binding Aperture}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4" Spacing="4">
+                            <TextBlock Text="Distance (m)" FontSize="12" Opacity="0.8" />
+                            <TextBox Text="{Binding SubjectDistanceMeters}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Content="Calculate"
+                            Command="{Binding CalculateCommand}"
+                            Background="{DynamicResource ThemePrimaryBrush}"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Padding="10"
+                            CornerRadius="8"
+                            Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Depth of Field Results -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="DEPTH OF FIELD"
+                               FontWeight="Bold"
+                               FontSize="12"
+                               Opacity="0.8" />
+
+                    <controls:KeyValueRow KeyText="Hyperfocal Distance"
+                                          ValueText="{Binding HyperfocalText}" />
+                    <controls:KeyValueRow KeyText="Near Limit"
+                                          ValueText="{Binding NearLimitText}" />
+                    <controls:KeyValueRow KeyText="Far Limit"
+                                          ValueText="{Binding FarLimitText}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Field of View & Star Trails -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="FIELD OF VIEW &amp; STAR TRAILS"
+                               FontWeight="Bold"
+                               FontSize="12"
+                               Opacity="0.8" />
+
+                    <controls:KeyValueRow KeyText="FOV (Horizontal)"
+                                          ValueText="{Binding FovHorizontalText}" />
+                    <controls:KeyValueRow KeyText="FOV (Vertical)"
+                                          ValueText="{Binding FovVerticalText}" />
+                    <controls:KeyValueRow KeyText="500 Rule Exposure"
+                                          ValueText="{Binding Rule500Text}" />
+                    <controls:KeyValueRow KeyText="NPF Rule Exposure"
+                                          ValueText="{Binding RuleNpfText}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

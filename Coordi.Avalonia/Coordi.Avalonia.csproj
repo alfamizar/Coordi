@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\JustCompute\Resources\Strings\AppStringsRes.Designer.cs" Link="Resources\Strings\AppStringsRes.Designer.cs" />
+    <EmbeddedResource Include="..\JustCompute\Resources\Strings\AppStringsRes*.resx" LogicalName="JustCompute.Resources.Strings.%(FileName)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+    <PackageReference Include="Polly" Version="8.8.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Compute.Core\Compute.Core.csproj" />
+    <ProjectReference Include="..\Compute.Astro\Compute.Astro.csproj" />
+    <ProjectReference Include="..\JustCompute.Persistence\JustCompute.Persistence.csproj" />
+    <ProjectReference Include="..\JustCompute.Presentation\JustCompute.Presentation.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,128 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Coordi.Features.Settings"
+             xmlns:helpers="using:Coordi.Shared.Helpers"
+             x:Class="Coordi.Features.Settings.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
+            <!-- Header -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,12">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{helpers:Localize SettingsLabel}"
+                               FontSize="20"
+                               FontWeight="Bold" />
+                    <TextBlock Text="App preferences and theming"
+                               FontSize="12"
+                               Opacity="0.75" />
+                </StackPanel>
+            </Border>
+
+            <!-- Theme Picker -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="{helpers:Localize ThemeLabel, FallbackValue='Theme'}"
+                                   FontWeight="SemiBold"
+                                   FontSize="15" />
+                        <TextBlock Text="Choose color palette"
+                                   FontSize="12"
+                                   Opacity="0.75" />
+                    </StackPanel>
+
+                    <ComboBox Grid.Column="1"
+                              ItemsSource="{Binding Themes}"
+                              SelectedItem="{Binding SelectedTheme}"
+                              Width="130" />
+                </Grid>
+            </Border>
+
+            <!-- Distance Unit -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="{helpers:Localize DistanceUnitsLabel, FallbackValue='Distance Unit'}"
+                                   FontWeight="SemiBold"
+                                   FontSize="15" />
+                        <TextBlock Text="Kilometers, Miles, or Nautical miles"
+                                   FontSize="12"
+                                   Opacity="0.75" />
+                    </StackPanel>
+
+                    <ComboBox Grid.Column="1"
+                              ItemsSource="{Binding DistanceTypes}"
+                              SelectedItem="{Binding SelectedDistanceType}"
+                              Width="150" />
+                </Grid>
+            </Border>
+
+            <!-- Speed Unit -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="{helpers:Localize SpeedUnitsLabel, FallbackValue='Speed Unit'}"
+                                   FontWeight="SemiBold"
+                                   FontSize="15" />
+                        <TextBlock Text="Speedometer display units"
+                                   FontSize="12"
+                                   Opacity="0.75" />
+                    </StackPanel>
+
+                    <ComboBox Grid.Column="1"
+                              ItemsSource="{Binding SpeedTypes}"
+                              SelectedItem="{Binding SelectedSpeedType}"
+                              Width="150" />
+                </Grid>
+            </Border>
+
+            <!-- 24-Hour Time Format -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="{helpers:Localize Use24HourFormatLabel, FallbackValue='24-Hour Time'}"
+                                   FontWeight="SemiBold"
+                                   FontSize="15" />
+                        <TextBlock Text="Display clock in 24h format"
+                                   FontSize="12"
+                                   Opacity="0.75" />
+                    </StackPanel>
+
+                    <ToggleSwitch Grid.Column="1"
+                                  IsChecked="{Binding Is24HourTime}" />
+                </Grid>
+            </Border>
+
+            <!-- About / Version -->
+            <Border Background="{DynamicResource ThemeSurfaceBrush}"
+                    CornerRadius="12"
+                    Padding="16,14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Coordi for Avalonia"
+                                   FontWeight="SemiBold"
+                                   FontSize="15" />
+                        <TextBlock Text="Astronomical and navigation tools"
+                                   FontSize="12"
+                                   Opacity="0.75" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding AppVersion}"
+                               VerticalAlignment="Center"
+                               FontWeight="SemiBold"
+                               Opacity="0.8" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
