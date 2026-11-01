@@ -30,6 +30,7 @@ using Coordi.Views;
 using JustCompute.Persistence.Repository;
 using JustCompute.Persistence.Repository.Models;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Coordi;
 
@@ -101,6 +102,7 @@ public partial class App : Application
         services.AddSingleton<GPSLocationService>();
         services.AddSingleton<IDeviceLocationProvider>(sp => sp.GetRequiredService<GPSLocationService>());
         services.AddSingleton<IDeviceLocationTracker>(sp => sp.GetRequiredService<GPSLocationService>());
+        services.AddSingleton<IPermissionGateService, PermissionGateService>();
         services.AddSingleton<ILocationSelectionStore, PreferencesLocationSelectionStore>();
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<ILocationSelection, LocationSelectionService>();
@@ -115,6 +117,7 @@ public partial class App : Application
         services.AddSingleton<INavigationService>(sp => sp.GetRequiredService<NavigationService>());
         services.AddSingleton<ViewModelServices>();
 
+        services.AddLogging(b => b.AddDebug());
         services.AddLocalization();
 
         // Features ViewModels

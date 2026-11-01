@@ -12,7 +12,12 @@
 
   <ItemGroup>
     <Compile Include="..\JustCompute\Resources\Strings\AppStringsRes.Designer.cs" Link="Resources\Strings\AppStringsRes.Designer.cs" />
-    <EmbeddedResource Include="..\JustCompute\Resources\Strings\AppStringsRes*.resx" LogicalName="JustCompute.Resources.Strings.%(FileName)%(Extension)" />
+    <EmbeddedResource Include="..\JustCompute\Resources\Strings\AppStringsRes.resx" Link="Resources\Strings\AppStringsRes.resx" LogicalName="JustCompute.Resources.Strings.AppStringsRes.resources">
+      <LastGenOutput>AppStringsRes.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\JustCompute\Resources\Strings\AppStringsRes.*.resx" Link="Resources\Strings\%(FileName)%(Extension)" LogicalName="JustCompute.Resources.Strings.AppStringsRes.resources">
+      <DependentUpon>AppStringsRes.resx</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>
